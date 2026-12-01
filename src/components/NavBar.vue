@@ -1,6 +1,10 @@
 <template>
     <router-link to="/">Home</router-link>
-        <router-link to="/search">Search</router-link>
+    <div>
+        <input type="text" id="showQuery" name="showQuery" v-model="showQuery" placeholder="¿Qué quieres buscar?" class="form__input">
+        <router-link class="form__button" :to="{name: 'results', params: {query: showQuery}}">Buscar</router-link>
+    </div>
+    <router-link to="/search">Search</router-link>
     <router-link v-if="showProfile === false" to="/login">Log in</router-link>
     <router-link v-if="showProfile === true" :key="token" :to="{name: 'profile', params: {id: user.id}}">Perfil</router-link>
 </template>
@@ -14,7 +18,8 @@
             return {
                 token: cookies.get("token"),
                 showProfile: ref(null),
-                user: null
+                user: null,
+                showQuery: "",
             }
         },
         async created() {

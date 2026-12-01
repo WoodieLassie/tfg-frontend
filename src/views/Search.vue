@@ -8,7 +8,7 @@
                     <label for="showQuery" class="form__label">Nombre</label>
                 </div>
                 <div class="form__column_big">
-                    <input type="text" id="showQuery" name="showQuery" v-model="showQuery" placeholder="Cualquiera" class="form__input">
+                    <input type="text" id="showQuery" name="showQuery" v-model="showQuery" placeholder="¿Qué quieres buscar?" class="form__input">
                 </div>
             </fieldset>
             <fieldset class="form__row">

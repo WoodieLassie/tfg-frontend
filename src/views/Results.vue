@@ -1,7 +1,7 @@
 <template>
     <section v-if="shows" :key="shows" class="show__card__container">
         <h1>Resultados</h1>
-        <article class="show__card" v-for="show in shows" :key="show.id">
+        <article class="show__card" v-for="show in shows.content" :key="show.id">
             <router-link :to="{name: 'shows', params: {id: show.id}, props: {name: show.name, description: show.description}}">
                 <!-- <img v-if="show.images" :src="show.images[0].url" :alt="show.name"> -->
                 <div class="show__card__content">
@@ -43,7 +43,7 @@ export default {
     methods: {
         async searchshows() {
             try {
-                const data = await fetch(`http://localhost:8080/api/shows/sorted?name=${this.$props.query}`)
+                const data = await fetch(`http://localhost:8080/api/shows?name=${this.$props.query}`)
                 const results = await data.json()
                 if (results) {
                     this.shows = results
