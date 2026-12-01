@@ -50,9 +50,9 @@
                     method: "post",
                     headers: {
                         'Accept': '*/*',
-                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Content-Type': 'application/json',
                     },
-                    body: new URLSearchParams({
+                    body: JSON.stringify({
                         email: this.loginFormEmail,
                         password: this.loginFormPassword,
                     })
