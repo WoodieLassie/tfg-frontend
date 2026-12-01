@@ -1,4 +1,5 @@
 <template>
+    <!--Esta lógica me va a servir para la searchbar de la navbar, usando el results como la página "search". Gracias Judy del pasado, te quiero-->
     <section class="form__container">
         <h1>¿Qué serie quieres ver?</h1>
         <form @submit.prevent="searchShows">

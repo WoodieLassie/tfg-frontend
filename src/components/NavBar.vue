@@ -1,6 +1,6 @@
 <template>
     <router-link to="/">Home</router-link>
-    <router-link to="/access">Access</router-link>
+    <router-link to="/login">Log in</router-link>
     <router-link to="/search">Search</router-link>
     <router-link v-if="user" :key="user" :to="{name: 'profile', params: {id: user.id}}">Perfil</router-link>
 </template>

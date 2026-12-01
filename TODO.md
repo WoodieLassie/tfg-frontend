@@ -1,0 +1,7 @@
+- Si el usuario no tiene imagen de perfil, cargar imagen de placeholder
+- Corregir rutas de endpoints
+- Eliminar search, pasar la lógica a la searchbar de la navbar. Results pasa a ser search
+- Hacer todas las features nuevas del backend: amistad, recomendación, chats, perfiles de usuarios ajenos al propio, admin panel
+- Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
+- Convertir a componentes cosas que se puedan (show cards, user info, show info...)
+- Composable de "Validate". Argumentos: Regex, MaxLength. Return true o false

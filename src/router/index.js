@@ -8,9 +8,16 @@ const routes = [
         path: "/", name: "Home", component: Home
     },
     {
-        path: "/access", 
-        name: "Access",
-        component: () => import("../views/Access.vue")
+        //Autenticación con las cookies. Si ya esta logeado, redireccionar al perfil
+        path: "/login", 
+        name: "Login",
+        component: () => import("../views/Login.vue")
+    },
+    {
+        //Autenticación con las cookies. Si ya esta logeado, redireccionar al perfil
+        path: "/register", 
+        name: "Register",
+        component: () => import("../views/Register.vue")
     },
     {
         path: "/search",
@@ -54,6 +61,7 @@ const routes = [
         component: () => import("../views/Actor.vue")
     },
     {
+        //Autenticación con las cookies. Si no esta logeado, redireccionar al login
         path: "/profile/:id",
         name: "profile",
         props: route => ({...route.params, id: route.params.id}),
