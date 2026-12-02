@@ -3,11 +3,12 @@
         <article class="user__info">
             <h1>Perfil</h1> 
             <h4>Username:</h4>
-            <p>{{ user.email }}</p>
+            <p>{{ user.username }}</p>
+            <img v-if=userImage :src="userImage">
         </article>
     </section>
     <section v-if="userFavourites" class="user__favourites">
-        <article class="user__favourite" v-for = "userFavourite in userFavourites">
+        <article class="user__favourite" v-for = "userFavourite in userFavourites.content" :key="userFavourite.id">
             <h2>Lista de favoritos</h2>
             <router-link :to="{name: 'shows', params: {id: userFavourite.show.id}}">
             <div>
@@ -26,35 +27,50 @@
         data() {
             return {
                 user: null,
-                userFavourites: null
+                userFavourites: null,
+                userImage: null
             }
         },
         props: {
             id: {type: String, required: true}
         },
         async created() {
-            const data = await fetch(`http://localhost:8080/api/users/${this.$props.id}`, {
-            method: 'get',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + cookies.get("token")
-            }})
-            const response = await data.json()
-            this.user = response
+            this.getUserProfileData()
+            this.getUserProfileImageData()
+            this.getUserFavouriteData()
         },
-        async mounted() {
-            const data = await fetch (`http://localhost:8080/api/favourites/${this.$props.id}`, {
-            method: 'get',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-            }})
-            const response = await data.json()
-            this.userFavourites = response
+        methods: {
+            async getUserProfileData() {
+                const data = await fetch(`http://localhost:8080/api/users/profile/${this.$props.id}`, {
+                method: 'get',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + cookies.get("token")
+                }})
+                const response = await data.json()
+                this.user = response
+            },
+            async getUserProfileImageData() {
+                const data = await fetch(`http://localhost:8080/api/users/image/${this.$props.id}`, {
+                method: 'get',
+                headers: {
+                    'Authorization': 'Bearer ' + cookies.get("token")
+                }})
+                const response = await data.blob()
+                this.userImage = URL.createObjectURL(response);
+            },
+            async getUserFavouriteData() {
+                const data = await fetch (`http://localhost:8080/api/favourites/${this.$props.id}`, {
+                method: 'get',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + cookies.get("token")
+                }})
+                const response = await data.json()
+                this.userFavourites = response
+            }
         }
-        // async mounted() {
-        //     const data = await fetch("http://localhost:8080/api/comments")
-        // }
     }
 </script>
