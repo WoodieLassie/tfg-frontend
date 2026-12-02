@@ -31,7 +31,7 @@
                     <button @submit="register" class="form__button" ref="registerSubmitButton" disabled>Registrarse</button>
                 </fieldset>
                 <fieldset class="form__row">
-                    <router-link class="form__button" ref="showRegister" :to="{name:'Login'}">¿Ya tienes una cuenta? Inicia sesión</router-link>
+                    <router-link class="form__button" :to="{name:'Login'}">¿Ya tienes una cuenta? Inicia sesión</router-link>
                 </fieldset>
             </form>
     </section>

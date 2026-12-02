@@ -1,6 +1,6 @@
 <template>
     <section class="forms__container">
-        <section v-if="!showRegister" class="form__container">
+        <section class="form__container">
             <h1>Iniciar sesión</h1>
             <form @submit.prevent="login" class="form">
                 <fieldset class="form__row" id="formEmailContainer">
@@ -23,7 +23,7 @@
                     <button @submit="login" class="form__button" ref="loginSubmitButton" disabled>Login</button>
                 </fieldset>
                 <fieldset class="form__row">
-                    <router-link class="form__button" ref="showRegister" :to="{name:'Register'}">¿No tienes una cuenta? Regístrate</router-link>
+                    <router-link class="form__button" :to="{name:'Register'}">¿No tienes una cuenta? Regístrate</router-link>
                 </fieldset>
             </form>
         </section>
