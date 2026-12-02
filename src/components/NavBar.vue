@@ -22,23 +22,34 @@
                 showQuery: "",
             }
         },
-        async created() {
+        created() {
             cookies.addChangeListener(() => {
                 this.token = cookies.get("token")
-                this.switchProfileAndLogInButtons()
+                this.getUserDataFromToken()
             })
-            const data = await fetch(`http://localhost:8080/api/users`, {
-            method: 'get',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + cookies.get("token")
-            }})
-            const response = await data.json()
-            this.user = response
-            this.switchProfileAndLogInButtons()
+            this.token = cookies.get("token")
+            this.getUserDataFromToken()
         },
         methods: {
+            async getUserDataFromToken() {
+                if (!(this.token == undefined)) {
+                    const data = await fetch(`http://localhost:8080/api/users`, {
+                    method: 'get',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    }})
+                    const response = await data.json()
+                    if (data.status === 200) {
+                        this.user = response
+                    }
+                    else if (data.status === 401) {
+                        cookies.remove("token")
+                    }
+                }
+                this.switchProfileAndLogInButtons()
+            },
             switchProfileAndLogInButtons() {
                 if (this.token === null || this.token === undefined) {
                     this.showProfile = false
