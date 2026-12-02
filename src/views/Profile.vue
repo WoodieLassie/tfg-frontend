@@ -4,7 +4,7 @@
             <h1>Perfil</h1> 
             <h4>Username:</h4>
             <p>{{ user.username }}</p>
-            <img v-if=userImage :src="userImage">
+            <img v-if=user.imageUrl :src="user.imageUrl">
         </article>
     </section>
     <section v-if="userFavourites" class="user__favourites">
@@ -28,7 +28,6 @@
             return {
                 user: null,
                 userFavourites: null,
-                userImage: null
             }
         },
         props: {
@@ -36,7 +35,6 @@
         },
         async created() {
             this.getUserProfileData()
-            this.getUserProfileImageData()
             this.getUserFavouriteData()
         },
         methods: {
@@ -46,19 +44,9 @@
                 headers: {
                     'Accept': 'application/json',
                     'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + cookies.get("token")
                 }})
                 const response = await data.json()
                 this.user = response
-            },
-            async getUserProfileImageData() {
-                const data = await fetch(`http://localhost:8080/api/users/image/${this.$props.id}`, {
-                method: 'get',
-                headers: {
-                    'Authorization': 'Bearer ' + cookies.get("token")
-                }})
-                const response = await data.blob()
-                this.userImage = URL.createObjectURL(response);
             },
             async getUserFavouriteData() {
                 const data = await fetch (`http://localhost:8080/api/favourites/${this.$props.id}`, {
