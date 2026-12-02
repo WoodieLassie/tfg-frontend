@@ -7,9 +7,50 @@
 
 <script>
 import NavBar from './components/NavBar.vue';
+import {useCookies} from '@vueuse/integrations/useCookies';
+import { useAuthStore } from './store/authStore.js';
+const cookies = useCookies(["token"])
 export default {
   components : {
     NavBar
+  },
+  data() {
+    return {
+      authStore: useAuthStore()
+    }
+  },
+  created() {
+      cookies.addChangeListener(() => {
+          this.getUserDataFromToken()
+      })
+      this.getUserDataFromToken()
+  },
+  methods: {
+      async getUserDataFromToken() {
+          if (!(cookies.get("token") == undefined)) {
+              const data = await fetch(`http://localhost:8080/api/users`, {
+              method: 'get',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + cookies.get("token")
+              }})
+              try {
+                  const response = await data.json()
+                  if (data.status === 200) {
+                    this.authStore.userId = response.id
+                    this.authStore.userRole = response.role
+                  }
+              }
+              catch {
+                  cookies.remove("token")
+              }
+          }
+          else {
+            this.authStore.userId = null
+            this.authStore.userRole = null
+          }
+        }
   }
 }
 

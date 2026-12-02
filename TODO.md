@@ -5,4 +5,4 @@
 - Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Convertir a componentes cosas que se puedan (show cards, user info, show info...)
 - Composable de "Validate". Argumentos: Regex, MaxLength. Return true o false
-- Provide en App.vue para la ID del usuario y el rol? Habria que mover el metodo con el changeEventListener de las cookies a App.vue. También mover la constante de las cookies a App.vue pues sería global
+- Solucionar que el boton de log in / profile haga "flicker" mientras carga la pagina despues de actualizar
