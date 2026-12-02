@@ -40,13 +40,21 @@
                         'Content-Type': 'application/json',
                         'Authorization': 'Bearer ' + cookies.get("token")
                     }})
-                    const response = await data.json()
-                    if (data.status === 200) {
-                        this.user = response
+                    try {
+                        const response = await data.json()
+                        if (data.status === 200) {
+                            this.user = response
+                        }
                     }
-                    else if (data.status === 401) {
+                    catch {
                         cookies.remove("token")
                     }
+                    // if (data.status === 200) {
+                    //     this.user = response
+                    // }
+                    // else {
+                        
+                    // }
                 }
                 this.switchProfileAndLogInButtons()
             },
