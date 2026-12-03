@@ -1,6 +1,6 @@
 <template>
   <div>
-    <NavBar></NavBar>
+    <NavBar @do-logout="logout"></NavBar>
     <router-view></router-view>
   </div>
 </template>
@@ -27,30 +27,34 @@ export default {
   },
   methods: {
     async getUserDataFromToken() {
-        if (!(cookies.get("token") == undefined)) {
-            const data = await fetch(`http://localhost:8080/api/users`, {
-            method: 'get',
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + cookies.get("token")
-            }})
-            try {
-                const response = await data.json()
-                if (data.status === 200) {
-                  this.authStore.userId = response.id
-                  this.authStore.userRole = response.role
-                }
-            }
-            catch {
-                cookies.remove("token")
-            }
-        }
-        else {
-          this.authStore.userId = null
-          this.authStore.userRole = null
-        }
+      if (!(cookies.get("token") == undefined)) {
+          const data = await fetch(`http://localhost:8080/api/users`, {
+          method: 'get',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + cookies.get("token")
+          }})
+          try {
+              const response = await data.json()
+              if (data.status === 200) {
+                this.authStore.userId = response.id
+                this.authStore.userRole = response.role
+              }
+          }
+          catch {
+              cookies.remove("token")
+          }
       }
+      else {
+        this.authStore.userId = null
+        this.authStore.userRole = null
+      }
+    },
+    logout() {
+      this.$router.push("/")
+      cookies.remove("token")
+    }
   }
 }
 

@@ -38,11 +38,8 @@
 </template>
 
 <script>
-    import {useCookies} from '@vueuse/integrations/useCookies'
     import { render, h } from 'vue'
     import FormError from "../components/FormError.vue"
-    const cookies = useCookies(["token"])
-
     export default {
         data() {
             return {
