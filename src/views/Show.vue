@@ -18,8 +18,8 @@
                     <option value="4">4</option>
                     <option value="5">5</option>
                 </select>
-                <button @click="saveshow" v-if="!saved && user">Guardar show</button>
-                <button @click="removeshow" v-if="saved && user">Borrar show</button>
+                <button @click="saveshow" v-if="!isSaved && user">Guardar show</button>
+                <button @click="removeshow" v-if="isSaved && user">Borrar show</button>
             </article>
         </section>
         <section class="show__seasons">
@@ -52,14 +52,16 @@
 
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
+    import { useAuthStore } from '@/store/authStore';
     const cookies = useCookies(["token"])
     export default {
         data() {
             return {
                 show: null,
                 comments: null,
-                user: null,
-                saved: null,
+                user: useAuthStore(),
+                isSaved: false,
+                favouriteId: null,
                 commentBox: "",
                 selectedRating: null,
                 averageRating: null,
@@ -73,13 +75,8 @@
             const showData = await fetch(`http://localhost:8080/api/shows/${this.$props.id}`)
             const showResponse = await showData.json()
             this.show = showResponse
-            cookies.addChangeListener(() => {
-                this.token = cookies.get("token")
-                this.checkUser()
-            })
         },
         async mounted() {
-            await this.checkUser()
             await this.updateComments()
             await this.checkIfSaved()
             await this.checkRating()
@@ -120,44 +117,49 @@
                 this.checkIfSaved()
             },
             async removeshow() {
-                await fetch(`http://localhost:8080/api/favourites/${this.saved.id}`, {
+                await fetch(`http://localhost:8080/api/favourites/${this.favouriteId}`, {
                 method: 'delete',
                 headers: {
                     'Authorization': 'Bearer ' + cookies.get("token")
                 }})
-                this.saved = null
+                this.isSaved = false
             },
-            async checkUser() {
-                if (this.token) {
-                    const userData = await fetch("http://localhost:8080/api/users", {
-                    method: 'get',
-                    headers: {
-                        'Authorization': 'Bearer ' + cookies.get("token")
-                    }})
-                    const userResponse = await userData.json()
-                    if (userResponse.message) {
-                        cookies.remove("token", {path:"/"})
-                    }
-                    else {
-                        this.user = userResponse
-                    }
-                }
-                else {
-                    this.user = null
-                }
-            },
+            // async checkUser() {
+            //     if (this.token) {
+            //         const userData = await fetch("http://localhost:8080/api/users", {
+            //         method: 'get',
+            //         headers: {
+            //             'Authorization': 'Bearer ' + cookies.get("token")
+            //         }})
+            //         const userResponse = await userData.json()
+            //         if (userResponse.message) {
+            //             cookies.remove("token", {path:"/"})
+            //         }
+            //         else {
+            //             this.user = userResponse
+            //         }
+            //     }
+            //     else {
+            //         this.user = null
+            //     }
+            // },
             async checkIfSaved() {
                 if (this.user) {
-                    const savedData = await fetch(`http://localhost:8080/api/favourites/${this.user.id}`, {
+                    const savedData = await fetch(`http://localhost:8080/api/favourites/${this.user.userId}/${this.$props.id}`, {
                     method: 'get',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    },
                     })
                     const savedResponse = await savedData.json()
-                    const savedshow = savedResponse.find(savedshow => savedshow.show.id == this.$props.id)
-                    if (savedshow) {
-                        this.saved = savedshow
+                    if (savedResponse.show.id == this.$props.id) {
+                        this.isSaved = true
+                        this.favouriteId = savedResponse.id
                     }
                     else {
-                        this.saved = null
+                        this.isSaved = false
                     }
                 }
             },
@@ -178,7 +180,7 @@
                 this.checkRating()
             },
             async checkRating() {
-                const data = await fetch(`http://localhost:8080/api/reviews/${this.$props.id}`, {
+                const data = await fetch(`http://localhost:8080/api/reviews/show/${this.$props.id}`, {
                     method: "get",
                     headers: {
                         'Accept': 'application/json',
