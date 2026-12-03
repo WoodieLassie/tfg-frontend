@@ -20,15 +20,10 @@ const routes = [
         component: () => import("../views/Register.vue")
     },
     {
-        path: "/search",
+        path: "/search/:query?",
         name: "Search",
-        component: () => import("../views/Search.vue")
-    },
-    {
-        path: "/results/:query?",
-        name: "results",
         props: route => ({...route.params, query: route.params.query}),
-        component: () => import("../views/Results.vue")
+        component: () => import("../views/Search.vue")
     },
     {
         path: "/shows/:id",

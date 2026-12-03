@@ -1,29 +1,61 @@
 <template>
-    <!--Esta lógica me va a servir para la searchbar de la navbar, usando el results como la página "search". Gracias Judy del pasado, te quiero-->
-    <section class="form__container">
-        <h1>¿Qué serie quieres ver?</h1>
-        <form @submit.prevent="searchShows">
-            <fieldset class="form__row">
-                <div class="form__column__small">
-                    <label for="showQuery" class="form__label">Nombre</label>
+    <section v-if="shows" :key="shows" class="show__card__container">
+        <h1>Resultados</h1>
+        <article class="show__card" v-for="show in shows.content" :key="show.id">
+            <router-link :to="{name: 'shows', params: {id: show.id}, props: {name: show.name, description: show.description}}">
+                <!-- <img v-if="show.images" :src="show.images[0].url" :alt="show.name"> -->
+                <div class="show__card__content">
+                    <h2>
+                        {{ show.name }}
+                    </h2>
+                    <p>{{ show.description }}</p>
                 </div>
-                <div class="form__column_big">
-                    <input type="text" id="showQuery" name="showQuery" v-model="showQuery" placeholder="¿Qué quieres buscar?" class="form__input">
-                </div>
-            </fieldset>
-            <fieldset class="form__row">
-                <router-link class="form__button" :to="{name: 'results', params: {query: showQuery}}">Buscar</router-link>
-            </fieldset>
-        </form>
+            </router-link> 
+        </article>
+    </section>
+    <section v-else-if="shows === false">
+        <h2>No hay resultados</h2>
+    </section>
+    <section v-else-if="error">
+        <h2>Error de búsqueda. Por favor, usa el formulario para realizar búsquedas</h2>
     </section>
 </template>
 
 <script>
-    export default {
-        data() {
-            return {
-                showQuery: "",
+export default {
+    props: {
+        query: {type: String, required: false},
+    },
+    data() {
+        return {
+            shows: null,
+            error: false,
+        }
+    },
+    watch: {
+        $route (to, from) {
+            this.searchshows()
+        }
+    },
+    async created() {
+        await this.searchshows()
+    },
+    methods: {
+        async searchshows() {
+            try {
+                const data = await fetch(`http://localhost:8080/api/shows?name=${this.$props.query}`)
+                const results = await data.json()
+                if (results) {
+                    this.shows = results
+                    return
+                }
+                this.shows = false
             }
-        },
+            catch {
+                this.error = true
+            }
+        }
     }
+}
+
 </script>
