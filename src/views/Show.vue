@@ -23,7 +23,7 @@
             </article>
         </section>
         <section class="show__seasons">
-            <article v-for = "season in seasons" class="show__season">
+            <article v-for = "season in show.seasons" class="show__season" :key="season.id">
                 <div class="show__season__info">
                     <router-link :to="{name: 'seasons', params: {id: season.id}}">Temporada {{ season.seasonNum }}</router-link>
                 </div>
@@ -38,7 +38,7 @@
         </section>
         <section v-if="comments" class="show__comments">
             <h3 >Comentarios</h3>
-            <article v-for="comment in comments" class="show__comment">
+            <article v-for="comment in comments" class="show__comment" :key="comment.id">
                 <div class="show__comment__info">
                     <p>{{ comment.email }}</p>
                 </div>
@@ -57,7 +57,6 @@
         data() {
             return {
                 show: null,
-                seasons: null,
                 comments: null,
                 user: null,
                 saved: null,
@@ -74,9 +73,6 @@
             const showData = await fetch(`http://localhost:8080/api/shows/${this.$props.id}`)
             const showResponse = await showData.json()
             this.show = showResponse
-            const seasonsData = await fetch(`http://localhost:8080/api/seasons?showId=${this.$props.id}`)
-            const seasonsResponse = await seasonsData.json()
-            this.seasons = seasonsResponse
             cookies.addChangeListener(() => {
                 this.token = cookies.get("token")
                 this.checkUser()
@@ -90,7 +86,7 @@
         },
         methods: {
             async sendComment() {
-                const commentBoxData = await fetch('http://localhost:8080/api/comments', {
+                await fetch('http://localhost:8080/api/comments', {
                     method: "post",
                     headers: {
                         'Accept': 'application/json',
@@ -110,7 +106,7 @@
                 this.comments = commentResponse
             },
             async saveshow() {
-                const savedshowData = await fetch('http://localhost:8080/api/favourites', {
+                await fetch('http://localhost:8080/api/favourites', {
                     method: "post",
                     headers: {
                         'Accept': 'application/json',
@@ -124,7 +120,7 @@
                 this.checkIfSaved()
             },
             async removeshow() {
-                const deleteSaved = await fetch(`http://localhost:8080/api/favourites/${this.saved.id}`, {
+                await fetch(`http://localhost:8080/api/favourites/${this.saved.id}`, {
                 method: 'delete',
                 headers: {
                     'Authorization': 'Bearer ' + cookies.get("token")
@@ -166,7 +162,7 @@
                 }
             },
             async sendRating() {
-                const data = await fetch(`http://localhost:8080/api/reviews`, {
+                await fetch(`http://localhost:8080/api/reviews`, {
                     method: "post",
                     headers: {
                         'Accept': 'application/json',

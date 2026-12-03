@@ -16,7 +16,7 @@
         </section>
         <section class="character_actors">
             <h2>Actores que lo interpretan</h2>
-            <article v-for = "actor in character.actors" class="character_actors">
+            <article v-for = "actor in character.actors" class="character_actors" :key="actor.id">
                 <div class="character__actor__info">
                     <router-link :to="{name: 'actors', params: {id: actor.id}}"> {{ actor.name }}</router-link>
                 </div>

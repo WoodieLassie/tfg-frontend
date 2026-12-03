@@ -13,7 +13,7 @@
         </section>
         <section class="episode__characters">
             <h2>Personajes que aparecen</h2>
-            <article v-for = "character in episode.characters" class="episode__character">
+            <article v-for = "character in episode.characters" class="episode__character" :key="character.id">
                 <div class="episode__character__info">
                     <router-link :to="{name: 'characters', params: {id: character.id}}"> {{ character.name }}</router-link>
                 </div>

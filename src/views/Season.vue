@@ -12,7 +12,7 @@
             </article>
         </section>
         <section class="show__seasons">
-            <article v-for = "episode in episodes" class="season__episode">
+            <article v-for = "episode in season.episodes" class="season__episode" :key="episode.id">
                 <div class="show__season__info">
                     <router-link :to="{name: 'episodes', params: {id: episode.id}}">Episodio {{ episode.episodeNum }}</router-link>
                 </div>
@@ -28,7 +28,7 @@
         data() {
             return {
                 season: null,
-                episodes: null,
+                // episodes: null,
                 user: null,
                 token: cookies.get("token")
             }
@@ -40,9 +40,9 @@
             const seasonData = await fetch(`http://localhost:8080/api/seasons/${this.$props.id}`)
             const seasonResponse = await seasonData.json()
             this.season = seasonResponse
-            const episodesData = await fetch(`http://localhost:8080/api/episodes?seasonId=${this.season.seasonNum}`)
-            const episodesResponse = await episodesData.json()
-            this.episodes = episodesResponse
+            // const episodesData = await fetch(`http://localhost:8080/api/episodes?seasonId=${this.season.seasonNum}`)
+            // const episodesResponse = await episodesData.json()
+            // this.episodes = episodesResponse
         },
     }
 </script>
