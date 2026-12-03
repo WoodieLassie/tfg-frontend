@@ -16,7 +16,7 @@
                         <label for="formUsername" class="form__label">Username</label>
                     </div>
                     <div class="form__column__big">
-                        <input type="text" v-model.trim="registerFormUsername" id="registerUsername" ref="registerUsername" name="username" class="form__input" @blur="validateField(this.$refs.registerFormUsername)">
+                        <input type="text" v-model.trim="registerFormUsername" id="registerFormUsername" ref="registerFormUsername" name="username" class="form__input" @blur="validateField(this.$refs.registerFormUsername)">
                     </div>
                 </fieldset>
                 <fieldset class="form__row">

@@ -2,9 +2,11 @@
     <section v-if="user" class="user__profile">
         <article class="user__info">
             <h1>Perfil</h1> 
+            <img v-if=user.imageUrl :src="user.imageUrl">
             <h4>Username:</h4>
             <p>{{ user.username }}</p>
-            <img v-if=user.imageUrl :src="user.imageUrl">
+            <h4>Bio:</h4>
+            <p>{{user.biography}}</p>
         </article>
     </section>
     <section v-if="userFavourites" class="user__favourites">
