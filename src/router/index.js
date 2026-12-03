@@ -1,8 +1,6 @@
 import Home from "@/views/Home.vue"
-import {useCookies} from "@vueuse/integrations/useCookies"
 import { createRouter, createWebHistory } from "vue-router"
 
-const cookies = useCookies(["token"])
 const routes = [
     {
         path: "/", name: "Home", component: Home

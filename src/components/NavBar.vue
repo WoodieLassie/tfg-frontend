@@ -11,8 +11,6 @@
 
 <script>
     import {useAuthStore} from '../store/authStore.js';
-    import {useCookies} from '@vueuse/integrations/useCookies';
-    const cookies = useCookies(["token"])
     export default {
         data() {
             return {
@@ -23,11 +21,6 @@
         computed: {
             checkIfLoggedIn() {
                 return this.authStore.userId
-            }
-        },
-        methods: {
-            logout() {
-                cookies.remove("token")
             }
         },
         emits: ["do-logout"]
