@@ -40,7 +40,7 @@
                 this.getUserProfileData()
                 this.getUserFavouriteData()
             }
-    },
+        },
         async created() {
             this.getUserProfileData()
             this.getUserFavouriteData()

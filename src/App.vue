@@ -43,10 +43,14 @@ export default {
               }
               else {
                 cookies.remove("token")
+                this.authStore.userId = null
+                this.authStore.userRole = null
               }
           }
           catch {
               cookies.remove("token")
+              this.authStore.userId = null
+              this.authStore.userRole = null
           }
       }
       else {
@@ -55,8 +59,10 @@ export default {
       }
     },
     logout() {
-      this.$router.push("/")
       cookies.remove("token")
+      this.authStore.userId = null
+      this.authStore.userRole = null
+      this.$router.push("/")
     }
   }
 }
