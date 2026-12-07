@@ -8,7 +8,7 @@
 <script>
 import NavBar from './components/NavBar.vue';
 import {useCookies} from '@vueuse/integrations/useCookies';
-import { useAuthStore } from './store/authStore.js';
+import {useAuthStore} from './store/authStore.js';
 const cookies = useCookies(["token"])
 export default {
   components : {
@@ -40,6 +40,9 @@ export default {
               if (data.status === 200) {
                 this.authStore.userId = response.id
                 this.authStore.userRole = response.role
+              }
+              else {
+                cookies.remove("token")
               }
           }
           catch {

@@ -18,8 +18,8 @@
                     <option value="4">4</option>
                     <option value="5">5</option>
                 </select>
-                <button @click="saveshow" v-if="!isSaved && user">Guardar show</button>
-                <button @click="removeshow" v-if="isSaved && user">Borrar show</button>
+                <button @click="saveShow" v-if="!isSaved && user">Guardar show</button>
+                <button @click="removeShow" v-if="isSaved && user">Borrar show</button>
             </article>
         </section>
         <section class="show__seasons">
@@ -40,7 +40,7 @@
             <h3 >Comentarios</h3>
             <article v-for="comment in comments" class="show__comment" :key="comment.id">
                 <div class="show__comment__info">
-                    <p>{{ comment.email }}</p>
+                    <router-link :to="{name: 'profile', params: {id: comment.userId}}">{{ comment.username }}</router-link>
                 </div>
                 <div class="show__comment__body">
                     <p>{{ comment.text }}</p>
@@ -65,7 +65,6 @@
                 commentBox: "",
                 selectedRating: null,
                 averageRating: null,
-                token: cookies.get("token")
             }
         },
         props: {
@@ -100,9 +99,9 @@
             async updateComments() {
                 const commentData = await fetch(`http://localhost:8080/api/comments/${this.$props.id}`)
                 const commentResponse = await commentData.json()
-                this.comments = commentResponse
+                this.comments = commentResponse.content
             },
-            async saveshow() {
+            async saveShow() {
                 await fetch('http://localhost:8080/api/favourites', {
                     method: "post",
                     headers: {
@@ -116,7 +115,7 @@
                 })
                 this.checkIfSaved()
             },
-            async removeshow() {
+            async removeShow() {
                 await fetch(`http://localhost:8080/api/favourites/${this.favouriteId}`, {
                 method: 'delete',
                 headers: {
@@ -124,25 +123,6 @@
                 }})
                 this.isSaved = false
             },
-            // async checkUser() {
-            //     if (this.token) {
-            //         const userData = await fetch("http://localhost:8080/api/users", {
-            //         method: 'get',
-            //         headers: {
-            //             'Authorization': 'Bearer ' + cookies.get("token")
-            //         }})
-            //         const userResponse = await userData.json()
-            //         if (userResponse.message) {
-            //             cookies.remove("token", {path:"/"})
-            //         }
-            //         else {
-            //             this.user = userResponse
-            //         }
-            //     }
-            //     else {
-            //         this.user = null
-            //     }
-            // },
             async checkIfSaved() {
                 if (this.user) {
                     const savedData = await fetch(`http://localhost:8080/api/favourites/${this.user.userId}/${this.$props.id}`, {
