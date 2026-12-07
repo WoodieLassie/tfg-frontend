@@ -20,16 +20,31 @@
             </router-link>
         </article>
     </section>
+    <section v-if="friendshipStatus != null">
+        <article class="user__friendship">
+            <!--TODO: Functions para las funcionalidades de cada boton-->
+            <button v-if="friendshipStatus == 'none'">Agregar usuario</button>
+            <button v-if="friendshipStatus == 'friend'">Eliminar amigo</button>
+            <div v-if="friendshipStatus == 'receiver'">
+                <button>Aceptar solicitud</button>
+                <button>Rechazar solicitud</button>
+            </div>
+            <button v-if="friendshipStatus == 'sender'">Borrar solicitud</button>
+        </article>
+    </section>
 </template>
 
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
+    import { useAuthStore } from '@/store/authStore';
     const cookies = useCookies(["token"])
+    const authStore = useAuthStore()
     export default {
         data() {
             return {
                 user: null,
                 userFavourites: null,
+                friendshipStatus: null
             }
         },
         props: {
@@ -39,11 +54,13 @@
             $route () {
                 this.getUserProfileData()
                 this.getUserFavouriteData()
+                this.getFriendShipStatus()
             }
         },
         async created() {
             this.getUserProfileData()
             this.getUserFavouriteData()
+            this.getFriendShipStatus()
         },
         methods: {
             async getUserProfileData() {
@@ -66,6 +83,22 @@
                 }})
                 const response = await data.json()
                 this.userFavourites = response
+            },
+            async getFriendShipStatus() {
+                if (this.$props.id == authStore.userId) {
+                    this.friendshipStatus = null
+                }
+                else {
+                    const data = await fetch (`http://localhost:8080/api/friends/status/${this.$props.id}`, {
+                    method: 'get',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    }})
+                    const response = await data.json()
+                    this.friendshipStatus = response.friendshipStatus
+                }
             }
         }
     }

@@ -42,13 +42,13 @@ export default {
                 this.authStore.userRole = response.role
               }
               else {
-                cookies.remove("token")
+                cookies.remove("token", { path: "/" });
                 this.authStore.userId = null
                 this.authStore.userRole = null
               }
           }
           catch {
-              cookies.remove("token")
+              cookies.remove("token", { path: "/" });
               this.authStore.userId = null
               this.authStore.userRole = null
           }
@@ -59,7 +59,7 @@ export default {
       }
     },
     logout() {
-      cookies.remove("token")
+      cookies.remove("token", { path: "/" });
       this.authStore.userId = null
       this.authStore.userRole = null
       this.$router.push("/")
