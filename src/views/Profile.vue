@@ -35,6 +35,12 @@
         props: {
             id: {type: String, required: true}
         },
+        watch: {
+            $route () {
+                this.getUserProfileData()
+                this.getUserFavouriteData()
+            }
+    },
         async created() {
             this.getUserProfileData()
             this.getUserFavouriteData()
