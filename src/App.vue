@@ -27,7 +27,8 @@ export default {
   },
   methods: {
     async getUserDataFromToken() {
-      if (!(cookies.get("token") == undefined)) {
+      try {
+        if (!(cookies.get("token") == undefined)) {
           const data = await fetch(`http://localhost:8080/api/users`, {
           method: 'get',
           headers: {
@@ -35,7 +36,6 @@ export default {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer ' + cookies.get("token")
           }})
-          try {
               const response = await data.json()
               if (data.status === 200) {
                 this.authStore.userId = response.id
@@ -45,15 +45,14 @@ export default {
                 cookies.remove("token", { path: "/" });
                 this.authStore.userId = null
                 this.authStore.userRole = null
-              }
-          }
-          catch {
-              cookies.remove("token", { path: "/" });
-              this.authStore.userId = null
-              this.authStore.userRole = null
-          }
-      }
-      else {
+              }  
+        }
+        else {
+          this.authStore.userId = null
+          this.authStore.userRole = null
+        }}
+      catch {
+        cookies.remove("token", { path: "/" });
         this.authStore.userId = null
         this.authStore.userRole = null
       }

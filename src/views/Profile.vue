@@ -20,16 +20,16 @@
             </router-link>
         </article>
     </section>
-    <section v-if="friendshipStatus != null">
+    <section v-if="friendshipStatus != null" ref="friendshipSection">
         <article class="user__friendship">
             <!--TODO: Functions para las funcionalidades de cada boton-->
-            <button v-if="friendshipStatus == 'none'">Agregar usuario</button>
-            <button v-if="friendshipStatus == 'friend'">Eliminar amigo</button>
+            <button v-if="friendshipStatus == 'none'" @click="sendFriendRequest()">Agregar usuario</button>
+            <button v-if="friendshipStatus == 'friend'" @click="removeFriend()">Eliminar amigo</button>
             <div v-if="friendshipStatus == 'receiver'">
-                <button>Aceptar solicitud</button>
-                <button>Rechazar solicitud</button>
+                <button @click="acceptFriendRequest()">Aceptar solicitud</button>
+                <button @click="removeFriend()">Rechazar solicitud</button>
             </div>
-            <button v-if="friendshipStatus == 'sender'">Borrar solicitud</button>
+            <button @click="removeFriend()" v-if="friendshipStatus == 'sender'">Borrar solicitud</button>
         </article>
     </section>
 </template>
@@ -37,6 +37,8 @@
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
     import { useAuthStore } from '@/store/authStore';
+    import {h, render} from 'vue';
+    import FormError from '@/components/FormError.vue';
     const cookies = useCookies(["token"])
     const authStore = useAuthStore()
     export default {
@@ -44,7 +46,8 @@
             return {
                 user: null,
                 userFavourites: null,
-                friendshipStatus: null
+                friendshipStatus: null,
+                friendshipId: null
             }
         },
         props: {
@@ -54,13 +57,13 @@
             $route () {
                 this.getUserProfileData()
                 this.getUserFavouriteData()
-                this.getFriendShipStatus()
+                this.getfriendshipData()
             }
         },
         async created() {
             this.getUserProfileData()
             this.getUserFavouriteData()
-            this.getFriendShipStatus()
+            this.getfriendshipData()
         },
         methods: {
             async getUserProfileData() {
@@ -81,12 +84,15 @@
                     'Content-Type': 'application/json',
                     'Authorization': 'Bearer ' + cookies.get("token")
                 }})
-                const response = await data.json()
-                this.userFavourites = response
+                if (data.status === 200) {
+                    const response = await data.json()
+                    this.userFavourites = response
+                }
             },
-            async getFriendShipStatus() {
+            async getfriendshipData() {
                 if (this.$props.id == authStore.userId) {
                     this.friendshipStatus = null
+                    this.friendshipId = null
                 }
                 else {
                     const data = await fetch (`http://localhost:8080/api/friends/status/${this.$props.id}`, {
@@ -98,8 +104,67 @@
                     }})
                     const response = await data.json()
                     this.friendshipStatus = response.friendshipStatus
+                    this.friendshipId = response.friendshipId
                 }
+            },
+            async sendFriendRequest() {
+                const data = await fetch (`http://localhost:8080/api/friends`, {
+                    method: 'post',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    },
+                    body: JSON.stringify({
+                        userReceiverId: this.$props.id
+                    })
+                })
+                this.updateButtonsOrCreateErrorMessage(data.status)
+            },
+            async acceptFriendRequest() {
+                const data = await fetch (`http://localhost:8080/api/friends/${this.friendshipId}`, {
+                    method: 'patch',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    }})
+                this.updateButtonsOrCreateErrorMessage(data.status)    
+            },
+            async removeFriend() {
+                const data = await fetch (`http://localhost:8080/api/friends/${this.friendshipId}`, {
+                    method: 'delete',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    }})
+                this.updateButtonsOrCreateErrorMessage(data.status)     
+            },
+            createFormError(message, location) {
+                const formError = h(FormError, {message: message})
+                render(formError, location)
+            },
+            removeFormError() {
+                const formError = document.querySelectorAll("#formError")
+                formError.forEach((error) => {
+                    error.remove()
+                })
+            },
+            updateButtonsOrCreateErrorMessage(statusCode) {
+                this.removeFormError()
+                if (statusCode === 401) {
+                        this.createFormError("Error. Por favor, vuelva a iniciar sesión", this.$refs.friendshipSection)
+                    }
+                    else if (statusCode === 403) {
+                        this.createFormError("Error. Operación no permitida", this.$refs.friendshipSection)
+                    }
+                    else if (statusCode != 204) {
+                        this.createFormError("Error desconocido. Por favor, vuelva a iniciar sesión", this.$refs.friendshipSection)
+                    }
+                    else {
+                        this.getfriendshipData()
+                    }
             }
-        }
-    }
+    }}
 </script>
