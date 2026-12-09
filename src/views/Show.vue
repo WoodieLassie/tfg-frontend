@@ -5,7 +5,8 @@
                 <h1>
                 {{ show.name }}
                 </h1>
-                <!-- <img v-if="show.imageUrl" :src="show.imageUrl" :alt="show.name"> -->
+                <img v-if="show.imageUrl" :src="show.imageUrl" :alt="show.name">
+                <img v-else :src="'/placeholder.png'" width="100" height="100">
             </article>
             <article class="show__body">
                 <p>{{ show.description }}</p>

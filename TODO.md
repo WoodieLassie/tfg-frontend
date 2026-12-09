@@ -1,7 +1,8 @@
 - Si el usuario no tiene imagen de perfil, cargar imagen de placeholder
-- Corregir rutas de endpoints
-- Hacer todas las features nuevas del backend: amistad, recomendación, chats, admin panel
+- Hacer todas las features nuevas del backend: recomendación, chats, admin panel
 - Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Convertir a componentes cosas que se puedan (show cards, user info, show info...)
 - Composable de "Validate". Argumentos: Regex, MaxLength. Return true o false
 - Solucionar que el boton de log in / profile haga "flicker" mientras carga la pagina despues de actualizar
+- Try/catch en todas las peticiones al servidor, para validar que el servidor pueda fallar
+- Validación en todos los botones con api requests y formularios de la página (tanto validación de campos como de status codes)

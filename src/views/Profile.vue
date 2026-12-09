@@ -3,6 +3,7 @@
         <article class="user__info">
             <h1>Perfil</h1> 
             <img v-if=user.imageUrl :src="user.imageUrl">
+            <img v-else :src="'/user_placeholder.jpg'" width="100" height="100">
             <h4>Username:</h4>
             <p>{{ user.username }}</p>
             <h4>Bio:</h4>
