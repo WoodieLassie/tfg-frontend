@@ -9,6 +9,9 @@
                     </div>
                     <div class="form__column__big">
                         <input type="text" v-model.trim="loginFormEmail" id="loginFormEmail" name="email" ref="loginFormEmail" class="form__input" @blur="validateField(this.$refs.loginFormEmail)">
+                        <div>
+                            <span v-if="error.email">{{ error.email }}</span>
+                        </div>
                     </div>
                 </fieldset>
                 <fieldset class="form__row">
@@ -16,11 +19,17 @@
                         <label for="formPassword" class="form__label">Contraseña</label>
                     </div>
                     <div class="form__column__big">
-                        <input type="password" v-model.trim="loginFormPassword" id="loginFormPassword" name="contraseña" ref="loginFormPassword" class="form__input" @blur="validateField(this.$refs.loginFormPassword)">
+                        <input type="password" v-model.trim="loginFormPassword" id="loginFormPassword" name="password" ref="loginFormPassword" class="form__input" @blur="validateField(this.$refs.loginFormPassword)">
+                        <div>
+                            <span v-if="error.password">{{ error.password }}</span>
+                        </div>
                     </div>
                 </fieldset>
                 <fieldset class="form__row">
                     <button @submit="login" class="form__button" ref="loginSubmitButton" disabled>Login</button>
+                    <div>
+                        <span v-if="error.login">{{ error.login }}</span>
+                    </div>
                 </fieldset>
                 <fieldset class="form__row">
                     <router-link class="form__button" :to="{name:'Register'}">¿No tienes una cuenta? Regístrate</router-link>
@@ -33,8 +42,6 @@
 
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
-    import { render, h } from 'vue'
-    import FormError from "../components/FormError.vue"
     const cookies = useCookies(["token"])
 
     export default {
@@ -42,47 +49,48 @@
             return {
                 loginFormEmail: "",
                 loginFormPassword: "",
+                error: {}
             }
         },
         methods: {
             async login() {
-                    const data = await fetch('http://localhost:8080/api/users/login', {
-                    method: "post",
-                    headers: {
-                        'Accept': '*/*',
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        email: this.loginFormEmail,
-                        password: this.loginFormPassword,
+                try {
+                        const data = await fetch('http://localhost:8080/api/users/login', {
+                        method: "post",
+                        headers: {
+                            'Accept': '*/*',
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: this.loginFormEmail,
+                            password: this.loginFormPassword,
+                        })
                     })
-                })
-                const response = await data.json()
-                if (data.status === 200) {
-                    cookies.set("token", response.token, {maxAge: 86400, sameSite: "strict", path:"/"})
-                    this.$router.push("/")
+                    const response = await data.json()
+                    if (data.status === 200) {
+                        cookies.set("token", response.token, {maxAge: 86400, sameSite: "strict", path:"/"})
+                        this.$router.push("/")
+                    }
+                    else {
+                        this.createLoginError(data.status)
+                    }
                 }
-                else {
-                    this.createLoginError(data.status)
+                catch {
+                    this.createLoginError(500)
                 }
             },
             validateField(field) {
                 const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
                 if (field.value === "") {
-                    this.createFormError(`Error, el campo ${field.name} debe tener un valor`, field.parentElement)
+                    this.createFormError(`Error, el campo ${field.name} debe tener un valor`, field)
                     return
                 }
                 else if (field.name === "email" && !field.value.toLowerCase().match(emailRegex)) {
-                    this.createFormError(`Error, el campo ${field.name} debe contener un email válido`, field.parentElement)
+                    this.createFormError(`Error, el campo ${field.name} debe contener un email válido`, field)
                     return
                 }
-                this.removeFormError()
+                this.removeFormError(field)
                 this.activateLoginSubmitButton(emailRegex)
-            },
-            //No hay registerOK?
-            createLoginOK() {
-                const formError = h(FormError, {message: 'Usuario loggeado con éxito'})
-                render(formError, this.$el)
             },
             createLoginError(statusCode) {
                 let message = "Error"
@@ -93,20 +101,31 @@
                     case 400:
                         message = "Los datos introducidos en el formulario no son válidos"
                         break;
+                    case 500:
+                        message = "Error desconocido. Por favor inténtelo más tarde"
+                        break;
                 }
-                const formError = h(FormError, {message: message})
-                render(formError, this.$el)
+                this.error.login = message
             },
             createFormError(message, location) {
                 this.deactivateLoginSubmitButton()
-                const formError = h(FormError, {message: message})
-                render(formError, location)
+                if (location.name == "email") {
+                    this.error.email = message
+                }
+                if (location.name == "password") {
+                    this.error.password = message
+                }
             },
-            removeFormError() {
-                const formError = document.querySelectorAll("#formError")
-                formError.forEach((error) => {
-                    error.remove()
-                })
+            removeFormError(location) {
+                if (location.name == "email") {
+                    this.error.email = null
+                }
+                else if (location.name == "password") {
+                    this.error.password = null
+                }
+                else {
+                    this.error.login = null
+                }
             },
             activateLoginSubmitButton(emailRegex) {
                 if (this.$refs.loginFormEmail.value.toLowerCase().match(emailRegex) && this.$refs.loginFormPassword.value !== "") {

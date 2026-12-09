@@ -20,7 +20,7 @@
             </router-link>
         </article>
     </section>
-    <section v-if="friendshipStatus != null" ref="friendshipSection">
+    <section v-if="friendshipStatus != null" ref="friendshipSection" id="friendshipSection">
         <article class="user__friendship">
             <!--TODO: Functions para las funcionalidades de cada boton-->
             <button v-if="friendshipStatus == 'none'" @click="sendFriendRequest()">Agregar usuario</button>
@@ -30,6 +30,9 @@
                 <button @click="removeFriend()">Rechazar solicitud</button>
             </div>
             <button @click="removeFriend()" v-if="friendshipStatus == 'sender'">Borrar solicitud</button>
+            <div>
+                <span v-if="error.friendshipSection">{{ error.friendshipSection }}</span>
+            </div>
         </article>
     </section>
 </template>
@@ -37,8 +40,6 @@
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
     import { useAuthStore } from '@/store/authStore';
-    import {h, render} from 'vue';
-    import FormError from '@/components/FormError.vue';
     const cookies = useCookies(["token"])
     const authStore = useAuthStore()
     export default {
@@ -47,7 +48,8 @@
                 user: null,
                 userFavourites: null,
                 friendshipStatus: null,
-                friendshipId: null
+                friendshipId: null,
+                error: {}
             }
         },
         props: {
@@ -142,17 +144,17 @@
                 this.updateButtonsOrCreateErrorMessage(data.status)     
             },
             createFormError(message, location) {
-                const formError = h(FormError, {message: message})
-                render(formError, location)
+                if (location.id == "friendshipSection") {
+                    this.error.friendshipSection = message
+                }
             },
-            removeFormError() {
-                const formError = document.querySelectorAll("#formError")
-                formError.forEach((error) => {
-                    error.remove()
-                })
+            removeFormError(location) {
+                if (location.id == "friendshipSection") {
+                    this.error.friendshipSection = null
+                }
             },
             updateButtonsOrCreateErrorMessage(statusCode) {
-                this.removeFormError()
+                this.removeFormError(this.$refs.friendshipSection)
                 if (statusCode === 401) {
                         this.createFormError("Error. Por favor, vuelva a iniciar sesión", this.$refs.friendshipSection)
                     }
