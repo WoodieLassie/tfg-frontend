@@ -6,3 +6,4 @@
 - Solucionar que el boton de log in / profile haga "flicker" mientras carga la pagina despues de actualizar
 - Try/catch en todas las peticiones al servidor, para validar que el servidor pueda fallar
 - Validación en todos los botones con api requests y formularios de la página (tanto validación de campos como de status codes)
+- No mandar peticiones innecesarias, como por ejemplo, revisar los favoritos de un usuario si no hay usuario loggeado

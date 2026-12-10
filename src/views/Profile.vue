@@ -80,20 +80,26 @@
                 this.user = response
             },
             async getUserFavouriteData() {
-                const data = await fetch (`http://localhost:8080/api/favourites/${this.$props.id}`, {
-                method: 'get',
-                headers: {
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + cookies.get("token")
-                }})
-                if (data.status === 200) {
-                    const response = await data.json()
-                    this.userFavourites = response
+                if (authStore.userId == null) {
+                    return
                 }
+                const data = await fetch (`http://localhost:8080/api/favourites/${this.$props.id}`, {
+                    method: 'get',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + cookies.get("token")
+                    }})
+                    if (data.status === 200) {
+                        const response = await data.json()
+                        this.userFavourites = response
+                    }
             },
             async getfriendshipData() {
-                if (this.$props.id == authStore.userId) {
+                if (authStore.userId == null) {
+                    return
+                }
+                else if (this.$props.id == authStore.userId) {
                     this.friendshipStatus = null
                     this.friendshipId = null
                 }
