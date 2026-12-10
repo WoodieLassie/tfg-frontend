@@ -35,23 +35,25 @@ export default {
     methods: {
 
         onConnected() {
+            console.log("boooof funciona")
             this.stompClient.subscribe(`/user/${authStore.userId}/queue/messages`);
             this.friends = this.getAllFriends()
         },
         sendMessage() {
             if (this.messageBoxContent && this.stompClient) {
                 const body = JSON.stringify({
+                    userSenderId: authStore.getUserId,
                     userReceiverId: this.selectedUser,
                     content: this.messageBoxContent,
+                    timestamp: Date.now()
                 });
                 console.log(body)
                 console.log(typeof body)
                 this.stompClient.send(
                 "/api/chat",
                 body,
-                {   
-                "content-type": "application/json"
-                });
+                {"content-type": "application/json"}
+                );
             }
         },
         changeSelectedUser(friendId) {
