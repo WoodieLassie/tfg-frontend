@@ -21,7 +21,7 @@
                 </select>
                 <button @click="saveShow" v-if="!isSaved && user">Guardar show</button>
                 <button @click="removeShow" v-if="isSaved && user">Borrar show</button>
-                <router-link v-if="user" :to="{name: 'recommend', params: {id: this.$props.id}}">Recomendar show</router-link>
+                <router-link v-if="user" :to="{name: 'recommend', params: {id: this.$props.id}, query: this.show.name}">Recomendar show</router-link>
             </article>
         </section>
         <section class="show__seasons">

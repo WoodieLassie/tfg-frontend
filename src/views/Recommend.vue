@@ -1,20 +1,20 @@
 <template>
-    <section v-if="this.recommendedToUsers.length > 0">
-        <h2>Ya recomendado a:</h2>
-        <article v-for="recommendedToUser in this.recommendedToUsers" :key="recommendedToUser">
-            <img v-if="recommendedToUser.userImageUrl != undefined" :src="recommendedToUser.userImageUrl">
-            <img v-else :src="'/placeholder.png'" width="100" height="100">
-            <router-link :to="{name: 'profile', params: {id: recommendedToUser.userId}}">{{ recommendedToUser.userName }}</router-link>
-            <button @click="unRecommendShow(recommendedToUser)">Borrar recomendación</button>
-        </article>
-    </section>
     <section v-if="this.notRecommendedToUsers.length > 0">
-        <h2>Todavía no recomendado a:</h2>
+        <h2>Show "{{ this.$route.query.name }}" todavía no recomendado a:</h2>
         <article v-for="notRecommendedToUser in this.notRecommendedToUsers" :key="notRecommendedToUser">
             <img v-if="notRecommendedToUser.userImageUrl != undefined" :src="notRecommendedToUser.userImageUrl">
-            <img v-else :src="'/placeholder.png'" width="100" height="100">
+            <img v-else :src="'/user_placeholder.jpg'" width="100" height="100">
             <router-link :to="{name: 'profile', params: {id: notRecommendedToUser.userId}}">{{ notRecommendedToUser.username }}</router-link>
             <button @click="recommendShow(notRecommendedToUser)">Recomendar show</button>
+        </article>
+    </section>
+    <section v-if="this.recommendedToUsers.length > 0">
+        <h2>Show "{{ this.$route.query.name }}" ya recomendado a:</h2>
+        <article v-for="recommendedToUser in this.recommendedToUsers" :key="recommendedToUser">
+            <img v-if="recommendedToUser.userImageUrl != undefined" :src="recommendedToUser.userImageUrl">
+            <img v-else :src="'/user_placeholder.jpg'" width="100" height="100">
+            <router-link :to="{name: 'profile', params: {id: recommendedToUser.userId}}">{{ recommendedToUser.userName }}</router-link>
+            <button @click="unRecommendShow(recommendedToUser)">Borrar recomendación</button>
         </article>
     </section>
 </template>
@@ -57,14 +57,12 @@ export default {
                         this.recommendedToUsers = response.content
                     }
                     else {
-                        console.log("oops")
-                        //TODO: Añadir algo aqui tambien
+                        console.log("Operación no permitida")
                     }
                 }
             }
             catch {
-                console.log("oops")
-                //TODO: Añadir algo que hacer aqui
+                console.log("Error desconocido, por favor vuelva a intentarlo más tarde")
             }
         },
         async getAllFriendships() {
