@@ -1,4 +1,3 @@
-- Si el usuario no tiene imagen de perfil, cargar imagen de placeholder
 - Hacer todas las features nuevas del backend: recomendación, chats, admin panel
 - Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Convertir a componentes cosas que se puedan (show cards, user info, show info...)
@@ -7,3 +6,5 @@
 - Try/catch en todas las peticiones al servidor, para validar que el servidor pueda fallar
 - Validación en todos los botones con api requests y formularios de la página (tanto validación de campos como de status codes)
 - No mandar peticiones innecesarias, como por ejemplo, revisar los favoritos de un usuario si no hay usuario loggeado
+- Esconder errores 400 de la consola del navegador
+- Crear mensajes de error en Recommendation (cambiar console logs por FormError)

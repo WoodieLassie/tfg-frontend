@@ -32,7 +32,7 @@
                     </div>
                 </fieldset>
                 <fieldset class="form__row">
-                    <router-link class="form__button" :to="{name:'Register'}">¿No tienes una cuenta? Regístrate</router-link>
+                    <router-link class="form__button" :to="{name:'register'}">¿No tienes una cuenta? Regístrate</router-link>
                 </fieldset>
             </form>
         </section>
