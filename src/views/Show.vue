@@ -21,6 +21,7 @@
                 </select>
                 <button @click="saveShow" v-if="!isSaved && user">Guardar show</button>
                 <button @click="removeShow" v-if="isSaved && user">Borrar show</button>
+                <router-link v-if="user" :to="{name: 'recommend', params: {id: this.$props.id}}">Recomendar show</router-link>
             </article>
         </section>
         <section class="show__seasons">
@@ -126,7 +127,7 @@
             },
             async checkIfSaved() {
                 if (this.user) {
-                    const savedData = await fetch(`http://localhost:8080/api/favourites/${this.user.userId}/${this.$props.id}`, {
+                    const favouriteData = await fetch(`http://localhost:8080/api/favourites/${this.user.userId}/${this.$props.id}`, {
                     method: 'get',
                     headers: {
                         'Accept': 'application/json',
@@ -134,10 +135,13 @@
                         'Authorization': 'Bearer ' + cookies.get("token")
                     },
                     })
-                    const savedResponse = await savedData.json()
-                    if (savedResponse.show.id == this.$props.id) {
+                    const favouriteResponse = await favouriteData.json()
+                    if (favouriteData.status === 404) {
+                        this.isSaved = false
+                    }
+                    else if (favouriteResponse.show.id == this.$props.id) {
                         this.isSaved = true
-                        this.favouriteId = savedResponse.id
+                        this.favouriteId = favouriteResponse.id
                     }
                     else {
                         this.isSaved = false

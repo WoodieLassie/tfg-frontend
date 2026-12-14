@@ -16,7 +16,6 @@ import { useAuthStore } from "@/store/authStore";
 import { useCookies } from "@vueuse/integrations/useCookies";
 const authStore = useAuthStore();
 const cookies = useCookies(["token"])
-
 export default {
     data() {
         return {

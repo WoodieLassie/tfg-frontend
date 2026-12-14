@@ -8,18 +8,18 @@ const routes = [
     {
         //Autenticación con las cookies. Si ya esta logeado, redireccionar al perfil
         path: "/login", 
-        name: "Login",
+        name: "login",
         component: () => import("../views/Login.vue")
     },
     {
         //Autenticación con las cookies. Si ya esta logeado, redireccionar al perfil
         path: "/register", 
-        name: "Register",
+        name: "register",
         component: () => import("../views/Register.vue")
     },
     {
         path: "/search/:query?",
-        name: "Search",
+        name: "search",
         props: route => ({...route.params, query: route.params.query}),
         component: () => import("../views/Search.vue")
     },
@@ -64,6 +64,12 @@ const routes = [
         path: "/chats",
         name: "chats",
         component: () => import("../views/Chat.vue")
+    },
+    {
+        path: "/recommend/:id",
+        name: "recommend",
+        props: route => ({...route.params, id: route.params.id}),
+        component: () => import("../views/Recommend.vue")
     },
     // /show/?showId/seasons --> Endpoint de seasons findAll
     // /show/?ShowId/seasons/?seasonId --> Endpoint de season findById
