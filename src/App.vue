@@ -6,7 +6,6 @@
 </template>
 
 <script>
-//TODO: Race condition en Profile entre useAuthStore y created() que provoca que si se actualiza manualmente el perfil a veces no carga correctamente el boton de amistad
 import NavBar from './components/NavBar.vue';
 import {useCookies} from '@vueuse/integrations/useCookies';
 import {useAuthStore} from './store/authStore.js';

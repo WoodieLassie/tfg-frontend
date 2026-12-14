@@ -23,7 +23,6 @@
     </section>
     <section v-if="friendshipStatus != null" ref="friendshipSection" id="friendshipSection">
         <article class="user__friendship">
-            <!--TODO: Functions para las funcionalidades de cada boton-->
             <button v-if="friendshipStatus == 'none'" @click="sendFriendRequest()">Agregar usuario</button>
             <button v-if="friendshipStatus == 'friend'" @click="removeFriend()">Eliminar amigo</button>
             <div v-if="friendshipStatus == 'receiver'">
@@ -64,9 +63,9 @@
             }
         },
         async created() {
-            this.getUserProfileData()
-            this.getUserFavouriteData()
-            this.getfriendshipData()
+            await this.getUserProfileData()
+            await this.getUserFavouriteData()
+            await this.getfriendshipData()
         },
         methods: {
             async getUserProfileData() {
