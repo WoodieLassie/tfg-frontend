@@ -72,7 +72,7 @@ const routes = [
         component: () => import("../views/Recommend.vue")
     },
     {
-        path: "/admin/:objectType/:id",
+        path: "/admin/:objectType/:id?",
         name: "admin",
         props: route => ({...route.params, objectType: route.params.objectType, id: route.params.id}),
         component: () => import("../views/Admin.vue")
