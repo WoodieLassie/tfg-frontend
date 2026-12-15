@@ -10,7 +10,8 @@
             </article>
             <article class="show__body">
                 <p>{{ show.description }}</p>
-                <p>{{ averageRating }}</p>
+                <p v-if="!isNaN(averageRating)">{{ averageRating }}</p>
+                <p v-else>Sin puntuaciones</p>
                 <select @change="sendRating" v-if ="user" :key = "user" v-model="selectedRating">
                     <option value="" selected disabled>-</option>
                     <option value="1">1</option>
