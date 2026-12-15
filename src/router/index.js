@@ -71,6 +71,12 @@ const routes = [
         props: route => ({...route.params, id: route.params.id}),
         component: () => import("../views/Recommend.vue")
     },
+    {
+        path: "/admin/:objectType/:id",
+        name: "admin",
+        props: route => ({...route.params, objectType: route.params.objectType, id: route.params.id}),
+        component: () => import("../views/Admin.vue")
+    }
     // /show/?showId/seasons --> Endpoint de seasons findAll
     // /show/?ShowId/seasons/?seasonId --> Endpoint de season findById
     // /show/?ShowId/seasons/?seasonId/episodes --> Endpoint de episodes que busca por temporada

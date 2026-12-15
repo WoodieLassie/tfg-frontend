@@ -1,8 +1,8 @@
-- Hacer todas las features nuevas del backend: recomendación, chats, admin panel
+- Hacer todas las features nuevas del backend: chats, admin panel
 - Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Convertir a componentes cosas que se puedan (show cards, user info, show info...)
 - Composable de "Validate". Argumentos: Regex, MaxLength. Return true o false
-- Solucionar que el boton de log in / profile haga "flicker" mientras carga la pagina despues de actualizar
+- Solucionar que el boton de log in / profile haga "flicker" mientras carga la pagina despues de actualizar --> v-cloak (https://stackoverflow.com/questions/41847096/html-tags-containing-vue-js-v-if-and-v-for-directives-flash-at-loading)
 - Try/catch en todas las peticiones al servidor, para validar que el servidor pueda fallar
 - Validación en todos los botones con api requests y formularios de la página (tanto validación de campos como de status codes)
 - No mandar peticiones innecesarias, como por ejemplo, revisar los favoritos de un usuario si no hay usuario loggeado
