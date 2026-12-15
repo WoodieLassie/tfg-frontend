@@ -11,6 +11,11 @@
                 <p>{{ season.description }}</p>
             </article>
         </section>
+        <section v-if="user.userRole == 'ADMIN'">
+            <article>
+                <router-link :to="{name: 'admin', params: {objectType: 'episode'}, query: {seasonId: this.$props.id}}">Añadir episodio</router-link>
+            </article>
+        </section>
         <section class="show__seasons">
             <article v-for = "episode in season.episodes" class="season__episode" :key="episode.id">
                 <div class="show__season__info">
@@ -23,13 +28,14 @@
 
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
+    import { useAuthStore } from '@/store/authStore';
     const cookies = useCookies(["token"])
     export default {
         data() {
             return {
                 season: null,
                 // episodes: null,
-                user: null,
+                user: useAuthStore(),
                 token: cookies.get("token")
             }
         },

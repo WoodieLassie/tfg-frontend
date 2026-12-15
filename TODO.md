@@ -1,5 +1,5 @@
 - Hacer todas las features nuevas del backend: chats, admin panel
-- Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
+- (Questioning) Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Convertir a componentes cosas que se puedan (show cards, user info, show info...)
 - Composable de "Validate". Argumentos: Regex, MaxLength. Return true o false
 - Solucionar que el boton de log in / profile haga "flicker" mientras carga la pagina despues de actualizar --> v-cloak (https://stackoverflow.com/questions/41847096/html-tags-containing-vue-js-v-if-and-v-for-directives-flash-at-loading)
@@ -8,3 +8,7 @@
 - No mandar peticiones innecesarias, como por ejemplo, revisar los favoritos de un usuario si no hay usuario loggeado
 - Esconder errores 400 de la consola del navegador
 - Crear mensajes de error en Recommendation (cambiar console logs por FormError)
+- Implementar borrado de comentarios (posible con todos si userRole es Admin, posible solo con los tuyos si userRole es User)
+- Modificado de biografia, username y password (botones solo disponibles si userId es igual al prop de id de profile)
+- Subida de imágenes en todo lo que lo permita (show, user...)
+- Autenticación en routing -> check de roles

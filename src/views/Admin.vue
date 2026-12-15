@@ -1,8 +1,8 @@
 <template>
     <div>
         <ShowAdminPanel v-if="objectType == 'show'"  :id="this.$props.id"></ShowAdminPanel>
-        <SeasonAdminPanel v-else-if="objectType == 'season'" :id="this.$props.id"></SeasonAdminPanel>
-        <EpisodeAdminPanel v-else-if="objectType == 'episode'" :id="this.$props.id"></EpisodeAdminPanel>
+        <SeasonAdminPanel v-else-if="objectType == 'season'" :id="this.$props.id" :showId="this.$route.query.showId"></SeasonAdminPanel>
+        <EpisodeAdminPanel v-else-if="objectType == 'episode'" :id="this.$props.id" :seasonId="this.$route.query.seasonId"></EpisodeAdminPanel>
         <CharacterAdminPanel v-else-if="objectType == 'character'" :id="this.$props.id"></CharacterAdminPanel>
         <ActorAdminPanel v-else-if="objectType == 'actor'" :id="this.$props.id"></ActorAdminPanel>
         <AdminPanelError v-else></AdminPanelError>

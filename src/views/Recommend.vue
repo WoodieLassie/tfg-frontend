@@ -1,6 +1,6 @@
 <template>
     <section v-if="this.notRecommendedToUsers.length > 0">
-        <h2>Show "{{ this.$route.query.name }}" todavía no recomendado a:</h2>
+        <h2>Show todavía no recomendado a:</h2>
         <article v-for="notRecommendedToUser in this.notRecommendedToUsers" :key="notRecommendedToUser">
             <img v-if="notRecommendedToUser.userImageUrl != undefined" :src="notRecommendedToUser.userImageUrl">
             <img v-else :src="'/user_placeholder.jpg'" width="100" height="100">
@@ -9,7 +9,7 @@
         </article>
     </section>
     <section v-if="this.recommendedToUsers.length > 0">
-        <h2>Show "{{ this.$route.query.name }}" ya recomendado a:</h2>
+        <h2>Show ya recomendado a:</h2>
         <article v-for="recommendedToUser in this.recommendedToUsers" :key="recommendedToUser">
             <img v-if="recommendedToUser.userImageUrl != undefined" :src="recommendedToUser.userImageUrl">
             <img v-else :src="'/user_placeholder.jpg'" width="100" height="100">

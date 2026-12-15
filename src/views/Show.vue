@@ -21,8 +21,14 @@
                 </select>
                 <button @click="saveShow" v-if="!isSaved && user">Guardar show</button>
                 <button @click="removeShow" v-if="isSaved && user">Borrar show</button>
-                <router-link v-if="user" :to="{name: 'recommend', params: {id: this.$props.id}, query: this.show.name}">Recomendar show</router-link>
+                <router-link v-if="user" :to="{name: 'recommend', params: {id: this.$props.id}}">Recomendar show</router-link>
             </article>
+        <section v-if="user.userRole == 'ADMIN'">
+            <article>
+                <router-link :to="{name: 'admin', params: {objectType: 'show', id: this.$props.id}}">Editar show</router-link>
+                <router-link :to="{name: 'admin', params: {objectType: 'season'}, query: {showId: this.$props.id}}">Añadir temporada</router-link>
+            </article>
+        </section>
         </section>
         <section class="show__seasons">
             <article v-for = "season in show.seasons" class="show__season" :key="season.id">
@@ -55,6 +61,7 @@
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
     import { useAuthStore } from '@/store/authStore';
+import router from '@/router';
     const cookies = useCookies(["token"])
     export default {
         data() {
