@@ -2,7 +2,7 @@
     <router-link to="/">Home</router-link>
     <div>
         <input type="text" id="showQuery" name="showQuery" v-model="showQuery" placeholder="¿Qué quieres buscar?" class="form__input">
-        <router-link class="form__button" :to="{name: 'search', params: {query: showQuery}}">Buscar</router-link>
+        <router-link @click="clearSearchBox" v-model="showQuery" class="form__button" :to="{name: 'search', params: {query: showQuery}}">Buscar</router-link>
     </div>
     <router-link v-if="checkIfLoggedIn === null" :to="{name: 'login'}">Log in</router-link>
     <router-link v-if="checkIfLoggedIn != null" :to="{name: 'profile', params: {id: this.authStore.userId}}">Perfil</router-link>
@@ -24,6 +24,11 @@
                 return this.authStore.userId
             }
         },
-        emits: ["do-logout"]
+        emits: ["do-logout"],
+        methods: {
+            clearSearchBox() {
+                this.showQuery = ""
+            }
+        },
     }
 </script>
