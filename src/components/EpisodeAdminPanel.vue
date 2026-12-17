@@ -228,7 +228,7 @@ export default {
             }
         },
         addCharacterToEpisode() {
-            if (this.episodeCharacters.includes(this.selectedCharacter)) {
+            if (this.episodeCharacters.some(object => object.characterId === this.selectedCharacter.characterId)) {
                 return
             }
             this.episodeCharacters.push(this.selectedCharacter)
