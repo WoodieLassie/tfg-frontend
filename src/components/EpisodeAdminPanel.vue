@@ -2,6 +2,9 @@
     <section v-if="this.userRole == 'ADMIN'"  class="form__container">
         <h1 v-if="this.$props.id">Editando temporada con ID: {{ this.$props.id }}</h1>
         <h1 v-else>Creando nuevo episodio</h1>
+        <section>
+            <button @click="this.$router.go(-1)">Volver</button>
+        </section>
         <form @submit="onSubmit"  class="form">
             <fieldset class="form__row">
                 <div class="form__column__small">

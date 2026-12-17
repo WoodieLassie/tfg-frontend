@@ -2,7 +2,9 @@
     <section v-if="season">
         <section class="show__information">
             <article class="show__header">
-                <router-link :to="{name: 'shows', params: {id: this.season.showId}}">Volver a show</router-link>
+                <section>
+                    <button @click="this.$router.go(-1)">Volver</button>
+                </section>
                 <h1>
                 {{ season.seasonNum }}
                 </h1>

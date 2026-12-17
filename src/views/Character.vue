@@ -1,4 +1,7 @@
 <template>
+    <section>
+        <button @click="this.$router.go(-1)">Volver</button>
+    </section>
     <section v-if="character">
         <section class="character__information">
             <article class="character__header">

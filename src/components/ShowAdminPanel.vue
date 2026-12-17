@@ -2,7 +2,9 @@
     <section v-if="this.userRole == 'ADMIN'"  class="form__container">
         <h1 v-if="this.$props.id">Editando show con ID: {{ this.$props.id }}</h1>
         <h1 v-else>Creando nuevo show</h1>
-        <router-link v-if="this.$props.id" :to="{name: 'shows', params: {id: this.$props.id}}">Volver al show</router-link>
+        <section>
+            <button @click="this.$router.go(-1)">Volver</button>
+        </section>
         <form @submit="onSubmit"  class="form">
             <fieldset class="form__row">
                 <div class="form__column__small">

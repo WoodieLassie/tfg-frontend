@@ -1,4 +1,7 @@
 <template>
+    <section>
+        <button @click="this.$router.go(-1)">Volver</button>
+    </section>
     <section v-if="this.notRecommendedToUsers.length > 0">
         <h2 v-if="showName">Show "{{ this.showName }}" todavía no recomendado a:</h2>
         <h2 v-else>Show todavía no recomendado a:</h2>
