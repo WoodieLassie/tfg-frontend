@@ -2,6 +2,7 @@
     <section v-if="this.userRole == 'ADMIN'"  class="form__container">
         <h1 v-if="this.$props.id">Editando show con ID: {{ this.$props.id }}</h1>
         <h1 v-else>Creando nuevo show</h1>
+        <router-link v-if="this.$props.id" :to="{name: 'shows', params: {id: this.$props.id}}">Volver al show</router-link>
         <form @submit="onSubmit"  class="form">
             <fieldset class="form__row">
                 <div class="form__column__small">
@@ -39,6 +40,8 @@
 <script>
 import { useCookies } from '@vueuse/integrations/useCookies';
 import { useAuthStore } from '@/store/authStore';
+import { useCacheStore } from '@/store/cacheStore';
+const cacheStore = useCacheStore()
 const cookies = useCookies(["token"])
 const authStore = useAuthStore()
 export default {
@@ -52,6 +55,12 @@ export default {
     },
     props: {
         id: {type: String, required: false}
+    },
+    created() {
+        if (this.$props.id && cacheStore.cachedElement.show) {
+            this.showName = cacheStore.cachedElement.show.name
+            this.showDescription = cacheStore.cachedElement.show.description
+        }
     },
     methods: {
         onSubmit(e) {

@@ -1,8 +1,8 @@
 import { defineStore } from "pinia";
-import { computed, ref } from "vue";
+import { computed, reactive, } from "vue";
 
 export const useCacheStore = defineStore("cacheStore", () => {
-    const cachedElement = ref(null)
+    const cachedElement = reactive({})
     const getCachedElement = computed(()=> cachedElement.value)
 
     return {

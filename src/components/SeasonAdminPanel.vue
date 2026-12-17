@@ -2,6 +2,7 @@
     <section v-if="this.userRole == 'ADMIN'"  class="form__container">
         <h1 v-if="this.$props.id">Editando temporada con ID: {{ this.$props.id }}</h1>
         <h1 v-else>Creando nueva temporada</h1>
+        <router-link v-if="this.$props.id" :to="{name: 'seasons', params: {id: this.$props.id}}">Volver a la temporada</router-link>
         <form @submit="onSubmit"  class="form">
             <fieldset class="form__row">
                 <div class="form__column__small">
@@ -37,8 +38,10 @@
 </template>
 
 <script>
+import { useCacheStore } from '@/store/cacheStore';
 import { useCookies } from '@vueuse/integrations/useCookies';
 import { useAuthStore } from '@/store/authStore';
+const cacheStore = useCacheStore()
 const cookies = useCookies(["token"])
 const authStore = useAuthStore()
 export default {
@@ -48,6 +51,12 @@ export default {
             seasonDescription: null,
             error: {},
             userRole: authStore.userRole
+        }
+    },
+    created() {
+        if (this.$props.id && cacheStore.cachedElement.season) {
+            this.seasonNum = cacheStore.cachedElement.season.seasonNum
+            this.seasonDescription = cacheStore.cachedElement.season.description
         }
     },
     props: {

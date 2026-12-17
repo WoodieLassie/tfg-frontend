@@ -34,6 +34,8 @@
 <script>
 import { useAuthStore } from '@/store/authStore';
 import {useCookies} from '@vueuse/integrations/useCookies'
+import { useCacheStore } from '@/store/cacheStore';
+const cacheStore = useCacheStore()
 const cookies = useCookies(["token"])
     export default {
         data() {
@@ -50,6 +52,7 @@ const cookies = useCookies(["token"])
             const episodeData = await fetch(`http://localhost:8080/api/episodes/${this.$props.id}`)
             const episodeResponse = await episodeData.json()
             this.episode = episodeResponse
+            cacheStore.cachedElement.episode = this.episode
         },
     }
 </script>

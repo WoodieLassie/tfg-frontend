@@ -62,6 +62,8 @@
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
     import { useAuthStore } from '@/store/authStore';
+    import { useCacheStore } from '@/store/cacheStore';
+    const cacheStore = useCacheStore()
     const cookies = useCookies(["token"])
     export default {
         data() {
@@ -83,6 +85,7 @@
             const showData = await fetch(`http://localhost:8080/api/shows/${this.$props.id}`)
             const showResponse = await showData.json()
             this.show = showResponse
+            cacheStore.cachedElement.show = this.show
         },
         async mounted() {
             await this.updateComments()

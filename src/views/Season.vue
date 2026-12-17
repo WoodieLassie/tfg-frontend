@@ -29,8 +29,10 @@
 </template>
 
 <script>
+    import { useCacheStore } from '@/store/cacheStore';
     import {useCookies} from '@vueuse/integrations/useCookies'
     import { useAuthStore } from '@/store/authStore';
+    const cacheStore = useCacheStore()
     const cookies = useCookies(["token"])
     export default {
         data() {
@@ -47,6 +49,7 @@
             const seasonData = await fetch(`http://localhost:8080/api/seasons/${this.$props.id}`)
             const seasonResponse = await seasonData.json()
             this.season = seasonResponse
+            cacheStore.cachedElement.season = this.season
         },
     }
 </script>

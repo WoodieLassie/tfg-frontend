@@ -70,6 +70,8 @@
 <script>
 import { useCookies } from '@vueuse/integrations/useCookies';
 import { useAuthStore } from '@/store/authStore';
+import { useCacheStore } from '@/store/cacheStore';
+const cacheStore = useCacheStore()
 const cookies = useCookies(["token"])
 const authStore = useAuthStore()
 export default {
@@ -90,6 +92,14 @@ export default {
         seasonId: {type: String, required: true}
     },
     async created() {
+        if (this.$props.id && cacheStore.cachedElement.episode) {
+            this.episodeNum = cacheStore.cachedElement.episode.episodeNum
+            this.episodeSummary = cacheStore.cachedElement.episode.summary
+            this.episodeTitle = cacheStore.cachedElement.episode.title
+            for (let count = 0; count < cacheStore.cachedElement.episode.characters.length; count++) {
+                this.episodeCharacters.push({characterName: cacheStore.cachedElement.episode.characters[count].name, characterId: cacheStore.cachedElement.episode.characters[count].id})
+            }
+        }
         await this.getAllCharacters()
     },
     methods: {
