@@ -62,7 +62,6 @@
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
     import { useAuthStore } from '@/store/authStore';
-import router from '@/router';
     const cookies = useCookies(["token"])
     export default {
         data() {

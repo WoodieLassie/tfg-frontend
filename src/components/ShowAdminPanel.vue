@@ -77,18 +77,18 @@ export default {
             this.removeFormError(field)
         },
         createFormError(message, location) {
-            if (location.name == "nombre del show") {
+            if (location.id == "showName") {
                 this.error.showName = message
             }
-            if (location.name == "descripcion del show") {
+            if (location.id == "showDescription") {
                 this.error.showDescription = message
             }
         },
         removeFormError(location) {
-            if (location.name == "nombre del show") {
+            if (location.id == "showName") {
                 this.error.showName = null
             }
-            else if (location.name == "descripcion del show") {
+            else if (location.id == "showDescription") {
                 this.error.showDescription = null
             }
             else {

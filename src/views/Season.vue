@@ -14,6 +14,7 @@
         </section>
         <section v-if="user.userRole == 'ADMIN'">
             <article>
+                <router-link :to="{name: 'admin', params: {objectType: 'season', id: this.$props.id}}">Editar temporada</router-link>
                 <router-link :to="{name: 'admin', params: {objectType: 'episode'}, query: {seasonId: this.$props.id}}">Añadir episodio</router-link>
             </article>
         </section>

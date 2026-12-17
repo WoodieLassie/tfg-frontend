@@ -31,4 +31,7 @@
 
 # QoL
 
-Por ahora nada :D
+- Autofill de formularios de edición de admin panel (mandar todo el objeto (show, etc) de alguna manera al panel)
+- Mostrar nombre de show en Recommend (mandar el nombre de alguna manera a la pagina de recomendaciones)
+
+Solución --> cacheStore en Pinia. También se pueden optimizar muchas cosas con esto jeje

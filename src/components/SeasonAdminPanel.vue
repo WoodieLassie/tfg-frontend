@@ -8,7 +8,7 @@
                     <label for="seasonNum" class="form__label">Número de temporada</label>
                 </div>
                 <div class="form__column__big">
-                    <input type="text" v-model.trim="seasonNum" id="seasonNum" name="numero de temporada" ref="seasonNum" class="form__input" @blur="validateField(this.$refs.seasonDescription)">
+                    <input type="number" v-model.trim="seasonNum" id="seasonNum" name="numero de temporada" ref="seasonNum" class="form__input" @blur="validateField(this.$refs.seasonNum)">
                     <div>
                         <span v-if="error.seasonNum">{{ error.seasonNum }}</span>
                     </div>
@@ -66,30 +66,34 @@ export default {
             }
         },
         validateField(field) {
-            const regex = /^[A-Za-z0-9 ñÑ-]+$/i
+            const textRegex = /^[A-Za-z0-9 ñÑ-]+$/i
             if (field.value === "") {
                 this.createFormError(`Error, el campo "${field.name}" debe tener un valor`, field)
                 return
             }
-            else if (!field.value.toLowerCase().match(regex)) {
+            if (field.name === "numero de temporada" && field.value === "") {
+                this.createFormError(`Error, el campo "${field.name}" solo puede contener valores numéricos`, field)
+                return
+            }
+            else if (!field.value.toLowerCase().match(textRegex)) {
                 this.createFormError(`Error, el campo "${field.name}" contiene caracteres inválidos`, field)
                 return
             }
             this.removeFormError(field)
         },
         createFormError(message, location) {
-            if (location.name == "numero de temporada") {
+            if (location.id == "seasonNum") {
                 this.error.seasonNum = message
             }
-            if (location.name == "descripcion de la temporada") {
+            if (location.id == "seasonDescription") {
                 this.error.seasonDescription = message
             }
         },
         removeFormError(location) {
-            if (location.name == "numero de temporada") {
+            if (location.id == "seasonNum") {
                 this.error.seasonNum = null
             }
-            else if (location.name == "descripcion de la temporada") {
+            else if (location.id == "seasonDescription") {
                 this.error.seasonDescription = null
             }
             else {
@@ -140,7 +144,6 @@ export default {
                     })
                 })
                 if (data.status === 204) {
-                    console.log("test")
                     this.$router.push(`/season/${this.$props.id}`)
                 }
                 else {
