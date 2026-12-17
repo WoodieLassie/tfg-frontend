@@ -67,7 +67,7 @@
                     const response = await data.json()
                     if (data.status === 200) {
                         cookies.set("token", response.token, {maxAge: 86400, sameSite: "strict", path:"/"})
-                        this.$router.push("/")
+                        this.$router.go(-1)
                     }
                     else {
                         this.createLoginError(data.status)

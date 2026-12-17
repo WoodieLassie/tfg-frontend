@@ -2,6 +2,7 @@
     <section v-if="season">
         <section class="show__information">
             <article class="show__header">
+                <router-link :to="{name: 'shows', params: {id: this.season.showId}}">Volver a show</router-link>
                 <h1>
                 {{ season.seasonNum }}
                 </h1>
@@ -34,7 +35,6 @@
         data() {
             return {
                 season: null,
-                // episodes: null,
                 user: useAuthStore(),
                 token: cookies.get("token")
             }
@@ -46,9 +46,6 @@
             const seasonData = await fetch(`http://localhost:8080/api/seasons/${this.$props.id}`)
             const seasonResponse = await seasonData.json()
             this.season = seasonResponse
-            // const episodesData = await fetch(`http://localhost:8080/api/episodes?seasonId=${this.season.seasonNum}`)
-            // const episodesResponse = await episodesData.json()
-            // this.episodes = episodesResponse
         },
     }
 </script>

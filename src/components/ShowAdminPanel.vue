@@ -27,7 +27,7 @@
             </fieldset>
             <fieldset class="form__row">
                 <button v-if="this.$props.id" @submit="updateShow" class="form__button" ref="updateShow">Actualizar show</button>
-                <button v-else @submit="createShow" class="form__button" ref="updateShow">Crear show</button>
+                <button v-else @submit="createShow" class="form__button" ref="createShow">Crear show</button>
                 <div>
                     <span v-if="error.submit">{{ error.submit }}</span>
                 </div>

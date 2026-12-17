@@ -31,13 +31,15 @@
                     <button @submit="register" class="form__button" ref="registerSubmitButton" disabled>Registrarse</button>
                 </fieldset>
                 <fieldset class="form__row">
-                    <router-link class="form__button" :to="{name:'Login'}">¿Ya tienes una cuenta? Inicia sesión</router-link>
+                    <router-link class="form__button" :to="{name:'login'}">¿Ya tienes una cuenta? Inicia sesión</router-link>
                 </fieldset>
             </form>
     </section>
 </template>
 
 <script>
+    import {useCookies} from '@vueuse/integrations/useCookies'
+    const cookies = useCookies(["token"])
     import { render, h } from 'vue'
     import FormError from "../components/FormError.vue"
     export default {
@@ -50,24 +52,55 @@
         },
         methods: {
             async register() {
-                const data = await fetch('http://127.0.0.1:8080/api/users/register', {
-                    method: "post",
-                    headers: {
-                        'Accept': 'application/json',
-                        'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*'
-                    },
-                    body: JSON.stringify({
-                        email: this.registerFormEmail,
-                        username: this.registerFormUsername,
-                        password: this.registerFormPassword,
+                try{
+                    const data = await fetch('http://127.0.0.1:8080/api/users/register', {
+                        method: "post",
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'Access-Control-Allow-Origin': '*'
+                        },
+                        body: JSON.stringify({
+                            email: this.registerFormEmail,
+                            username: this.registerFormUsername,
+                            password: this.registerFormPassword,
+                        })
                     })
-                })
-                if (data.status === 201) {
-                    this.createRegisterOK()
+                    if (data.status === 201) {
+                        this.createRegisterOK()
+                        this.login()
+                    }
+                    else {
+                        this.createRegisterError(data.status)
+                    }
                 }
-                else {
-                    this.createRegisterError(data.status)
+                catch {
+                    this.createRegisterError(500)
+                }
+            },
+            async login() {
+                try {
+                    const data = await fetch('http://localhost:8080/api/users/login', {
+                        method: "post",
+                        headers: {
+                            'Accept': '*/*',
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: this.registerFormEmail,
+                            password: this.registerFormPassword,
+                        })
+                    })
+                    const response = await data.json()
+                    if (data.status === 200) {
+                        cookies.set("token", response.token, {maxAge: 86400, sameSite: "strict", path:"/"})
+                    }
+                    else {
+                        this.createRegisterError(data.status)
+                    }
+                }
+                catch {
+                    this.createRegisterError(500)
                 }
             },
             validateField(field) {
@@ -88,13 +121,16 @@
                 render(formError, this.$el)
             },
             createRegisterError(statusCode) {
-                let message = "Error"
+                let message = "Error desconocido. Por favor vuelva a intentarlo más tarde"
                 switch(statusCode) {
                     case 409:
                         message = "Usuario con username/correo ya existentes"
                         break;
                     case 400:
                         message = "Los datos introducidos en el formulario no son válidos"
+                        break;
+                    case 403:
+                        message = "Usuario registrado con éxito. Por favor inicie sesión con su nuevo usuario"
                         break;
                 }
                 const formError = h(FormError, {message: message})

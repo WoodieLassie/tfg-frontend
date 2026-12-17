@@ -2,6 +2,7 @@
     <section v-if="episode">
         <section class="episode__information">
             <article class="episode__header">
+                <router-link :to="{name: 'seasons', params: {id: this.episode.seasonId}}">Volver a temporada</router-link>
                 <h1>
                 {{ episode.episodeNum }}
                 </h1>
@@ -23,7 +24,7 @@
 </template>
 
 <script>
-    import {useCookies} from '@vueuse/integrations/useCookies'
+import {useCookies} from '@vueuse/integrations/useCookies'
     const cookies = useCookies(["token"])
     export default {
         data() {
