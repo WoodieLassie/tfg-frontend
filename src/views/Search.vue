@@ -11,7 +11,7 @@
                     <p>{{ show.description }}</p>
                 </div>
             </router-link>
-            <router-link :to="{name: 'recommend', params: {id: show.id}}">Recomendar show</router-link>
+            <router-link @click="addShowToCache(show)" :to="{name: 'recommend', params: {id: show.id}}">Recomendar show</router-link>
         </article>
     </section>
     <section v-else-if="shows === false">
@@ -23,6 +23,8 @@
 </template>
 
 <script>
+import { useCacheStore } from '@/store/cacheStore';
+const cacheStore = useCacheStore()
 export default {
     props: {
         query: {type: String, required: false},
@@ -55,6 +57,9 @@ export default {
             catch {
                 this.error = true
             }
+        },
+        addShowToCache(show) {
+            cacheStore.cachedElement.show = show
         }
     }
 }

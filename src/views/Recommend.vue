@@ -1,6 +1,7 @@
 <template>
     <section v-if="this.notRecommendedToUsers.length > 0">
-        <h2>Show todavía no recomendado a:</h2>
+        <h2 v-if="showName">Show "{{ this.showName }}" todavía no recomendado a:</h2>
+        <h2 v-else>Show todavía no recomendado a:</h2>
         <article v-for="notRecommendedToUser in this.notRecommendedToUsers" :key="notRecommendedToUser">
             <img v-if="notRecommendedToUser.userImageUrl != undefined" :src="notRecommendedToUser.userImageUrl">
             <img v-else :src="'/user_placeholder.jpg'" width="100" height="100">
@@ -21,13 +22,16 @@
 
 <script>
 import { useAuthStore } from '@/store/authStore';
+import { useCacheStore } from '@/store/cacheStore';
 import { useCookies } from '@vueuse/integrations/useCookies';
 import { reactive } from 'vue';
+const cacheStore = useCacheStore()
 const cookies = useCookies(["token"])
 const authStore = useAuthStore()
 export default {
     data() {
         return {
+            showName: null,
             recommendedToUsers: reactive([]),
             friendships: reactive([]),
             notRecommendedToUsers: reactive([]),
@@ -37,6 +41,9 @@ export default {
         id: {type: String, required: true}
     },
     async created() {
+        if (cacheStore.cachedElement.show) {
+            this.showName = cacheStore.cachedElement.show.name
+        }
         await this.getAllSentRecommendations()
         await this.getAllFriendships()
         this.findNotRecommendedToUsers()
