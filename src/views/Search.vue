@@ -1,7 +1,7 @@
 <template>
     <section v-if="shows" :key="shows" class="show__card__container">
         <h1>Resultados</h1>
-        <router-link :to="{name: 'admin', params: {objectType: 'show'}}">Crear show</router-link>
+        <router-link :to="{name: 'adminEditor', params: {objectType: 'show'}}">Crear show</router-link>
         <article class="show__card" v-for="show in shows.content" :key="show.id">
             <router-link :to="{name: 'shows', params: {id: show.id}, props: {name: show.name, description: show.description}}">
                 <!-- <img v-if="show.images" :src="show.images[0].url" :alt="show.name"> -->

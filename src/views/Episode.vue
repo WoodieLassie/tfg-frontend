@@ -19,7 +19,7 @@
         </section>
         <section v-if="user.userRole == 'ADMIN'">
             <article>
-                <router-link :to="{name: 'admin', params: {objectType: 'episode', id: this.$props.id}}">Editar episodio</router-link>
+                <router-link :to="{name: 'adminEditor', params: {objectType: 'episode', id: this.$props.id}}">Editar episodio</router-link>
             </article>
         </section>
         <section class="episode__characters">

@@ -8,13 +8,6 @@
 - Autenticación en routing -> check de roles
 - (Questioning) Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Implementar borrado de comentarios (posible con todos si userRole es Admin, posible solo con los tuyos si userRole es User)
-- Ubicaciones de botones para acceder al admin panel y notas sobre el funcionamiento del mismo:
-    - Navbar: Que redireccione a /admin sin objectType y que ahi te de a elegir qué tipo de elemento crear
-    - Search: Boton para añadir nuevos shows
-    - Show y Season: Boton para añadir nueva Season y Episode respectivamente (ya hecho)
-    - Show, Season, Episode, Character y Actor: Boton para editar elemento (redirecciona a url con la prop de id)
-    - NOTA: No se permitira la edición del showId y seasonId. Habría que cambiar esto en el backend
-    - NOTA 2: Para Character y Actor va a ser necesario pensar como hacer la interfaz para el input de varios personajes y actores
 
 # Validación y error handling
 
