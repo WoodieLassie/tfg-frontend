@@ -4,6 +4,7 @@
 - Modificado de biografia, username y password (botones solo disponibles si userId es igual al prop de id de profile)
 - Subida de imágenes en todo lo que lo permita (show, user...)
 - Renderizar fotos de Actor y Character (PRIORITY)
+- Añadir dropdown de tipos de búsqueda en NavBar, con sus funciones según el tipo de búsqueda
 - Autenticación en routing -> check de roles
 - (Questioning) Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Implementar borrado de comentarios (posible con todos si userRole es Admin, posible solo con los tuyos si userRole es User)
