@@ -240,6 +240,9 @@ export default {
         removeCharacterFromEpisode(character) {
             const index = this.episodeCharacters.indexOf(character)
             this.episodeCharacters.splice(index, 1)
+        },
+        createSubmitError(statusCode) {
+            console.log("wip")
         }
     }
 }

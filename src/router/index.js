@@ -72,6 +72,11 @@ const routes = [
         component: () => import("../views/Recommend.vue")
     },
     {
+        path: "/admin",
+        name: "adminPanel",
+        component: () => import("../views/AdminPanel.vue")
+    },
+    {
         path: "/admin/:objectType/:id?",
         name: "admin",
         props: route => ({...route.params, objectType: route.params.objectType, id: route.params.id}),

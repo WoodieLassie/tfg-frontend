@@ -17,6 +17,11 @@
                 <p>{{ character.description }}</p>
             </article>
         </section>
+        <section v-if="user.userRole == 'ADMIN'">
+            <article>
+                <router-link :to="{name: 'admin', params: {objectType: 'character', id: this.$props.id}}">Editar personaje</router-link>
+            </article>
+        </section>
         <section class="character_actors">
             <h2>Actores que lo interpretan</h2>
             <article v-for = "actor in character.actors" class="character_actors" :key="actor.id">
@@ -30,12 +35,15 @@
 
 <script>
     import {useCookies} from '@vueuse/integrations/useCookies'
+    import { useCacheStore } from '@/store/cacheStore';
+import { useAuthStore } from '@/store/authStore';
     const cookies = useCookies(["token"])
+    const cacheStore = useCacheStore()
     export default {
         data() {
             return {
                 character: null,
-                user: null,
+                user: useAuthStore(),
                 token: cookies.get("token")
             }
         },
@@ -46,6 +54,7 @@
             const characterData = await fetch(`http://localhost:8080/api/characters/${this.$props.id}`)
             const characterResponse = await characterData.json()
             this.character = characterResponse
+            cacheStore.cachedElement.character = this.character
         },
     }
 </script>

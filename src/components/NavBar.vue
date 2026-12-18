@@ -7,6 +7,7 @@
     <router-link v-if="checkIfLoggedIn === null" :to="{name: 'login'}">Log in</router-link>
     <router-link v-if="checkIfLoggedIn != null" :to="{name: 'profile', params: {id: this.authStore.userId}}">Perfil</router-link>
     <router-link v-if="checkIfLoggedIn != null" :to="{name: 'chats'}">Chats</router-link>
+    <router-link v-if="this.authStore.userRole === 'ADMIN'" :to="{name: 'adminPanel'}">Admin panel</router-link>
     <button v-if="checkIfLoggedIn != null" @click="$emit('do-logout')">Log out</button>
 </template>
 

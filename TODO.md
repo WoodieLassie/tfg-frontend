@@ -3,6 +3,7 @@
 - Hacer todas las features nuevas del backend: chats, admin panel
 - Modificado de biografia, username y password (botones solo disponibles si userId es igual al prop de id de profile)
 - Subida de imágenes en todo lo que lo permita (show, user...)
+- Renderizar fotos de Actor y Character (PRIORITY)
 - Autenticación en routing -> check de roles
 - (Questioning) Fusionar Show, Season y Episode, con la estructura de Figma. Character y Actor permanecen separados
 - Implementar borrado de comentarios (posible con todos si userRole es Admin, posible solo con los tuyos si userRole es User)
@@ -31,7 +32,4 @@
 
 # QoL
 
-- Autofill de formularios de edición de admin panel (mandar todo el objeto (show, etc) de alguna manera al panel)
-- Mostrar nombre de show en Recommend (mandar el nombre de alguna manera a la pagina de recomendaciones)
-
-Solución --> cacheStore en Pinia. También se pueden optimizar muchas cosas con esto jeje
+Todavía nada (todavía...)

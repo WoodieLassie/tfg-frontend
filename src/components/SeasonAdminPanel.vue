@@ -165,7 +165,7 @@ export default {
                 this.createSubmitError(500)
             }
         },
-        createSubmitError() {
+        createSubmitError(statusCode) {
             console.log("wip")
         }
     }
